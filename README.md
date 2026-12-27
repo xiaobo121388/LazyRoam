@@ -24,12 +24,14 @@
 
 适用于 **Android 10 及以上**。大多数新款手机请选择 ARM64 版。两个安装包均已签名，支持与原签名一致的「乐躺」覆盖升级。
 
-| v1.0.1 | 适用场景 |
+| v1.0.2 | 适用场景 |
 | --- | --- |
-| **[下载手机 APK · 2.60 MB](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/LazyRoam-v1.0.1.apk)** | ARM64 手机或平板 |
-| [下载 x86_64 APK · 2.63 MB](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/LazyRoam-v1.0.1-x86_64.apk) | x86_64 Android 模拟器 |
-| [公园环线 GPX](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/park-loop.gpx) | 6 个节点，约 317 米，可直接导入 |
-| [完整源码](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/LazyRoam-v1.0.1-source.zip) · [SHA-256 校验清单](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/SHA256SUMS.txt) | 自行构建或核对下载文件 |
+| **[下载手机 APK · 2.63 MB](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/LazyRoam-v1.0.2.apk)** | ARM64 手机或平板 |
+| [下载 x86_64 APK · 2.67 MB](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/LazyRoam-v1.0.2-x86_64.apk) | x86_64 Android 模拟器 |
+| [公园环线 GPX](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/park-loop.gpx) | 6 个节点，约 317 米，可直接导入 |
+| [完整源码](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/LazyRoam-v1.0.2-source.zip) · [SHA-256 校验清单](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/SHA256SUMS.txt) | 自行构建或核对下载文件 |
+
+**从 v1.0.1 升级**　请先手动下载上方同架构的 APK，直接覆盖安装一次。从 v1.0.2 起，乐躺每次启动或从后台回到前台时都会检查 GitHub 最新正式版。只有发现新版才会弹窗。点 **稍后再说** 可关闭本次提示，也可以在 **菜单 → 关于乐躺 → 检查更新** 中随时重查。
 
 ## 第一次使用
 
@@ -54,7 +56,8 @@
 
 - 首次安装即可离线浏览概览地图、搜索 1,251 个城市、输入坐标和回放路线。
 - 在 **离线地图** 中按需下载 34 个地区的街道包或地点搜索包。两种文件可分别安装，也可从本地导入。地图数据由 [Mapsforge](https://download.mapsforge.org/) 提供。
-- 收藏、分组、历史和搜索词保存在设备上。地图下载和更新检查需要联网，位置计算与地点检索在本地完成。没有广告、分析 SDK 或账号同步。
+- 收藏、分组、历史和搜索词保存在设备上。地图下载和地图更新检查会访问地图源。应用版本检查只向 GitHub 查询公开发布信息，不上传位置或轨迹。断网不影响本地使用。
+- 发现新版后，由你选择是否打开下载链接。乐躺不会静默下载或安装 APK，没有广告、分析 SDK 或账号同步。
 - [详细操作和常见问题](docs/GUIDE.md)涵盖坐标、GPX 导出字段、恢复定位和数据迁移。
 
 ## 开发与验证

@@ -5,4 +5,5 @@ pub mod gpx;
 mod library;
 pub mod motion;
 mod poi;
+mod release;
 pub use bridge::request;

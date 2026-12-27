@@ -275,6 +275,12 @@ fun MainActivity.about() {
         body.add(label("乐躺  LazyRoam", 23, p.text, true), t = 6)
         note("版本 ${BuildConfig.VERSION_NAME}  ·  Rust + Android")
         note("Stay Relaxed. Roam Anywhere.")
+        body.add(
+            item(Icon.LOOP, "检查更新", "每次进入应用时自动检查 GitHub 正式版") {
+                dismiss()
+                checkAppUpdate()
+            }
+        )
         caption("开源项目")
         note("© 2026 LazyRoam 贡献者。乐躺按 GNU GPL 第 3 版（GPL-3.0-only）发布，不提供任何担保。")
         fun link(name: String, url: String) {
@@ -295,7 +301,7 @@ fun MainActivity.about() {
             }
         )
         caption("隐私和使用说明")
-        note("地点、轨迹、搜索记录和偏好保存在本机。没有账号和广告。仅在主动下载、检查地图更新时连接地图源，下载和重试由 Android 管理。")
+        note("地点、轨迹、搜索记录和偏好保存在本机。每次进入应用时会访问 GitHub 查询正式版，不发送位置或轨迹。地图下载、重试和更新检查会连接地图源。")
         note("本应用使用系统模拟位置接口，保留模拟标记。请用于开发与定位测试并遵守所用服务的规则。停止模拟后，其他应用可能仍显示缓存的位置。")
         caption("数据和开源组件")
         note(

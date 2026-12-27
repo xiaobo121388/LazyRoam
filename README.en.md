@@ -20,16 +20,20 @@
 
 <p align="center"><sub>Fixed location · Route editing · Joystick lock. Screenshots use the optional Shanghai map. Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub></p>
 
-## Install v1.0.1
+## Install v1.0.2
 
 Requires Android 10 or later. Pick one APK for your device. Both builds use the same signing certificate as the earlier 乐躺 builds.
 
 | File | Use |
 | --- | --- |
-| [ARM64 APK · 2.60 MB](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/LazyRoam-v1.0.1.apk) | Most recent Android phones and tablets |
-| [x86_64 APK · 2.63 MB](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/LazyRoam-v1.0.1-x86_64.apk) | x86_64 Android emulators |
-| [Sample GPX](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/park-loop.gpx) | A 317 m test loop with six points |
-| [Complete source](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/LazyRoam-v1.0.1-source.zip) · [SHA-256 checksums](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.1/SHA256SUMS.txt) | Build or verify the release |
+| [ARM64 APK · 2.63 MB](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/LazyRoam-v1.0.2.apk) | Most recent Android phones and tablets |
+| [x86_64 APK · 2.67 MB](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/LazyRoam-v1.0.2-x86_64.apk) | x86_64 Android emulators |
+| [Sample GPX](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/park-loop.gpx) | A 317 m test loop with six points |
+| [Complete source](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/LazyRoam-v1.0.2-source.zip) · [SHA-256 checksums](https://github.com/xiaobo121388/LazyRoam/releases/download/v1.0.2/SHA256SUMS.txt) | Build or verify the release |
+
+**Upgrading from v1.0.1?** Install the matching APK above once, without uninstalling LazyRoam. Starting in v1.0.2, the app checks GitHub for the latest stable release at launch and when you return from the background. Only a newer release triggers a dialog. Tap **稍后再说** to dismiss it until your next visit, or use **菜单 → 关于乐躺 → 检查更新** to check manually.
+
+## Quick start
 
 1. Turn on device location and grant location access while using the app. The setup checklist is under **菜单 → 权限与启动引导**.
 2. In Android **Developer options → Select mock location app**, choose **LazyRoam** (乐躺 in Chinese).
@@ -46,7 +50,9 @@ Requires Android 10 or later. Pick one APK for your device. Both builds use the 
 
 ## Offline data and privacy
 
-The built-in overview and 1,251 cities work offline. Street maps and POI databases can be downloaded separately for 34 regions under **离线地图**. Local import accepts Mapsforge maps and compatible v4/v5 POI databases. Downloads and update checks use the network. Searches, routes and favorites stay on the device. No accounts, advertising or analytics SDKs are required.
+The built-in overview and 1,251 cities work offline. Street maps and POI databases can be downloaded separately for 34 regions under **离线地图**. Local import accepts Mapsforge maps and compatible v4/v5 POI databases. Map downloads and map update checks contact the selected data source.
+
+App update checks request public release information from GitHub. Locations, routes, searches and favorites stay on the device. A failed check leaves the map usable. Opening a download link requires a tap, and installation is up to you. LazyRoam has no accounts, ads or analytics SDKs.
 
 ## Build and test
 

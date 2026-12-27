@@ -27,8 +27,9 @@ android {
         applicationId = 'app.letang.location'
         minSdk = 29
         targetSdk = 37
-        versionCode = 3
+        versionCode = 4
         versionName = rustVersion
+        buildConfigField 'String', 'APK_ABI', '"'+abi+'"'
         ndk { abiFilters.add(abi) }
     }
     signingConfigs {

@@ -166,7 +166,7 @@ dependencies = [
 
 [[package]]
 name = "lazyroam"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "jni",
  "quick-xml",

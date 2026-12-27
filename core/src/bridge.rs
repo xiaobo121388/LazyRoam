@@ -2,7 +2,7 @@ use crate::{
     geo::Point,
     gpx, library,
     motion::{Engine, Path},
-    poi,
+    poi, release,
 };
 use serde::de::DeserializeOwned;
 use serde_json::{json, Value};
@@ -18,6 +18,7 @@ fn execute(req: Value) -> Result<Value, String> {
     let op = req["op"].as_str().ok_or("请求缺少操作类型")?;
     let now = req["now"].as_u64().unwrap_or_default();
     match op {
+        "checkRelease" => release::check(&req),
         "convert" => {
             let p: Point = parse(&req, "point")?;
             Ok(json!(p.wgs84(req["source"].as_str().unwrap_or("WGS84"))?))

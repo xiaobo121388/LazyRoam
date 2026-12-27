@@ -52,6 +52,11 @@ class MainActivity : Activity() {
     private var compact = false
     private var side = 0
     private var started = false
+    private var updateVisit: UpdateVisit? = null
+    private var updateSheet: Sheet? = null
+    private val updateProgress = Runnable {
+        if (started && hasWindowFocus()) toast("正在检查更新…")
+    }
     private var currentCancel: CancellationSignal? = null
     private var preventDouble = false
     var returnToPermission = false
@@ -65,6 +70,7 @@ class MainActivity : Activity() {
             else android.R.style.Theme_Material_Light_NoActionBar
         )
         super.onCreate(state)
+        updateVisit = lastNonConfigurationInstance as? UpdateVisit
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
         window.isNavigationBarContrastEnforced = false
@@ -950,6 +956,51 @@ class MainActivity : Activity() {
         Live.start(this, task)
     }
 
+    override fun onStart() {
+        super.onStart()
+        val visit = updateVisit ?: UpdateVisit().also { updateVisit = it }
+        visit.onReady = ::presentAppUpdate
+        visit.check()
+    }
+
+    override fun onRetainNonConfigurationInstance(): Any? = updateVisit
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) presentAppUpdate()
+    }
+
+    fun checkAppUpdate() {
+        val visit = updateVisit ?: return
+        main.removeCallbacks(updateProgress)
+        if (visit.pending == null) main.postDelayed(updateProgress, 600)
+        visit.check(manual = true)
+    }
+
+    private fun presentAppUpdate() {
+        val visit = updateVisit ?: return
+        val result = visit.pending ?: return
+        main.removeCallbacks(updateProgress)
+        // Other sheets and system permission prompts take focus. Wait for them to close.
+        if (!started || !hasWindowFocus() || isFinishing || isDestroyed || updateSheet != null)
+            return
+        if (result is UpdateResult.Available) {
+            val sheet = releaseNotice(result.release)
+            updateSheet = sheet
+            sheet.onClosed = {
+                visit.dismiss()
+                updateSheet = null
+            }
+            sheet.show()
+        } else {
+            visit.dismiss()
+            toast(
+                if (result == UpdateResult.Current) "已是最新版本 · v${BuildConfig.VERSION_NAME}"
+                else "暂时无法检查更新，请稍后重试"
+            )
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         if (isDark(this) != p.dark) {
@@ -972,6 +1023,7 @@ class MainActivity : Activity() {
             locateAfter = false
             locate()
         }
+        main.post { presentAppUpdate() }
     }
 
     override fun onPause() {
@@ -990,6 +1042,16 @@ class MainActivity : Activity() {
                 .apply()
         }
         super.onPause()
+    }
+
+    override fun onStop() {
+        main.removeCallbacks(updateProgress)
+        updateVisit?.onReady = null
+        updateSheet?.onClosed = null
+        updateSheet?.dismiss()
+        updateSheet = null
+        if (!isChangingConfigurations) updateVisit = null
+        super.onStop()
     }
 
     override fun onDestroy() {

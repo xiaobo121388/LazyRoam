@@ -360,9 +360,15 @@ class Sheet(private val host: MainActivity, title: String, val large: Boolean = 
         body.add(host.label(s, 13, host.p.muted, true), t = 14, b = 6, l = 4)
     }
 
-    fun note(s: String) {
+    fun note(s: String, lineLimit: Int? = null) {
         body.add(
-            host.label(s, 14, host.p.muted).apply { setLineSpacing(host.dp(4f), 1f) },
+            host.label(s, 14, host.p.muted).apply {
+                setLineSpacing(host.dp(4f), 1f)
+                if (lineLimit != null) {
+                    maxLines = lineLimit
+                    ellipsize = TextUtils.TruncateAt.END
+                }
+            },
             t = 6,
             b = 8,
             l = 4,
