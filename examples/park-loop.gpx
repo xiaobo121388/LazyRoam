@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx creator="LazyRoam" version="1.1" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>公园环线</name>
+    <trkseg>
+      <trkpt lat="31.23100000" lon="121.46870000"/>
+      <trkpt lat="31.23140000" lon="121.46950000"/>
+      <trkpt lat="31.23112000" lon="121.47004000"/>
+      <trkpt lat="31.23070000" lon="121.46977000"/>
+      <trkpt lat="31.23070000" lon="121.46906000"/>
+      <trkpt lat="31.23100000" lon="121.46870000"/>
+    </trkseg>
+  </trk>
+</gpx>

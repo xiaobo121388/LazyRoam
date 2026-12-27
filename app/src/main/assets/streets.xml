@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rendertheme xmlns="http://mapsforge.org/renderTheme" version="5" map-background="$LAND">
+    <rule e="way" k="natural" v="sea|issea|water|bay|strait">
+        <area fill="$WATER"/>
+    </rule>
+    <rule e="way" k="natural" v="land|nosea">
+        <area fill="$LAND"/>
+    </rule>
+    <rule e="way" k="landuse" v="residential|retail|commercial|industrial|construction">
+        <area fill="$BLOCK"/>
+    </rule>
+    <rule e="way" k="landuse|leisure|natural" v="park|wood|forest|grass|meadow|orchard|nature_reserve|garden|scrub|wetland|recreation_ground">
+        <area fill="$GREEN"/>
+    </rule>
+    <rule e="way" k="amenity" v="university|school|college|library|kindergarten">
+        <area fill="$CAMPUS" stroke="$CAMPUS_EDGE" stroke-width="0.5"/>
+    </rule>
+    <rule e="way" k="leisure" v="pitch|sports_centre|track|stadium" zoom-min="13">
+        <area fill="$FIELD" stroke="$GREEN_BORDER" stroke-width="0.7"/>
+    </rule>
+    <rule e="way" k="waterway|landuse|natural" v="riverbank|reservoir|basin|water">
+        <area fill="$WATER"/>
+    </rule>
+    <rule e="way" k="waterway" v="river|canal|stream">
+        <line stroke="$WATER" stroke-width="2"/>
+    </rule>
+    <rule e="way" k="building" v="*" zoom-min="14">
+        <area fill="$BUILDING" stroke="$EDGE" stroke-width="0.45"/>
+    </rule>
+    <rule e="way" k="railway" v="rail|light_rail|subway|tram" zoom-min="11">
+        <line stroke="$EDGE" stroke-width="1.4"/>
+        <line stroke="$ROAD" stroke-dasharray="5,3" stroke-width="0.8"/>
+    </rule>
+    <rule e="way" k="highway" v="pedestrian|footway|path|bridleway|cycleway|steps|track" zoom-min="14">
+        <line stroke="$TRAIL" stroke-width="1.25" scale="none" stroke-dasharray="5,3"/>
+    </rule>
+    <rule e="way" k="highway" v="service|living_street|road|residential|unclassified" zoom-min="12">
+        <line stroke="$EDGE" stroke-width="1.45"/><line stroke="$ROAD" stroke-width="1.18"/>
+    </rule>
+    <rule e="way" k="highway" v="tertiary|tertiary_link|secondary|secondary_link" zoom-min="10">
+        <line stroke="$EDGE" stroke-width="2.4"/><line stroke="$ROAD" stroke-width="2.0"/>
+    </rule>
+    <rule e="way" k="highway" v="primary|primary_link|trunk|trunk_link|motorway|motorway_link">
+        <line stroke="$MAIN_EDGE" stroke-width="3.1"/><line stroke="$MAIN" stroke-width="2.6"/>
+    </rule>
+    <rule e="way" k="highway" v="*" zoom-min="13">
+        <pathText k="name" font-size="10" fill="$MINOR" stroke="$HALO" stroke-width="2" priority="-3"/>
+    </rule>
+    <rule e="node" k="place" v="city|town|state|county">
+        <caption k="name" font-size="15" font-style="bold" fill="$TEXT" stroke="$HALO" stroke-width="3" priority="30"/>
+    </rule>
+    <rule e="node" k="place" v="village|suburb|neighbourhood|hamlet|quarter" zoom-min="11">
+        <caption k="name" font-size="12" fill="$TEXT" stroke="$HALO" stroke-width="2" priority="15"/>
+    </rule>
+    <rule e="any" k="amenity|leisure|tourism|railway" v="university|college|school|park|stadium|station|library|museum|hospital|sports_centre" zoom-min="12">
+        <caption k="name" font-size="12" font-style="bold" fill="$POI" stroke="$HALO" stroke-width="2" priority="9"/>
+    </rule>
+    <rule e="any" k="shop|amenity|tourism|building|leisure|public_transport" v="*" zoom-min="17">
+        <caption k="name" font-size="10" fill="$MINOR" stroke="$HALO" stroke-width="2" priority="1"/>
+    </rule>
+</rendertheme>

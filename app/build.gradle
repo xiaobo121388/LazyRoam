@@ -1,0 +1,104 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The Windows Gradle test worker loses non-ASCII segments in its classpath, even with
+// file.encoding=UTF-8. Keep the checkout where it is and isolate generated files by project.
+if (File.separator == '\\' && !java.nio.charset.StandardCharsets.US_ASCII.newEncoder().canEncode(rootDir.absolutePath)) {
+    def locationId = UUID.nameUUIDFromBytes(rootDir.absolutePath.getBytes('UTF-8')).toString()
+    layout.buildDirectory.set(new File(gradle.gradleUserHomeDir, "letang-work/${locationId}/app"))
+}
+
+def signFile = rootProject.file('.signing/release.properties')
+def keys = new Properties()
+if (signFile.exists()) signFile.withInputStream { keys.load(it) }
+def abi = providers.gradleProperty('abi').getOrElse('arm64-v8a')
+if (!(abi in ['arm64-v8a', 'x86_64'])) throw new GradleException("Unsupported ABI " + abi)
+def ndkRelease = '28.2.13676358'
+def rustVersion = rootProject.file("core/Cargo.toml").readLines("UTF-8")
+        .find { it.startsWith('version = "') }.split('"')[1]
+
+android {
+    namespace = 'app.letang.location'
+    compileSdk = 37
+    ndkVersion = ndkRelease
+
+    defaultConfig {
+        applicationId = 'app.letang.location'
+        minSdk = 29
+        targetSdk = 37
+        versionCode = 3
+        versionName = rustVersion
+        ndk { abiFilters.add(abi) }
+    }
+    signingConfigs {
+        if (signFile.exists()) {
+            localRelease {
+                storeFile = rootProject.file('.signing/letang.p12')
+                storePassword = keys.getProperty('password')
+                keyAlias = 'letang'
+                keyPassword = keys.getProperty('password')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (signFile.exists()) signingConfig = signingConfigs.localRelease
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig = true }
+    packaging { resources { excludes.add('META-INF/{AL2.0,LGPL2.1}') } }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'org.mapsforge:mapsforge-map-android:0.25.0'
+    implementation 'com.caverock:androidsvg:1.4'
+}
+
+// Each variant consumes only the chosen ABI. JNI artifacts never enter src/.
+['debug', 'release'].each { variant ->
+    def dest = layout.buildDirectory.dir("generated/lazyroamJni/${variant}/${abi}")
+    android.sourceSets[variant].jniLibs.srcDir(dest.get().asFile)
+    def compileRust = tasks.register("cargo${variant.capitalize()}", Exec) {
+        workingDir = rootDir
+        inputs.files(rootProject.fileTree('core') { include 'Cargo.toml', 'src/**' })
+        inputs.files(rootProject.file('Cargo.toml'),rootProject.file('Cargo.lock'))
+        inputs.property('abi',abi)
+        inputs.property('ndk',ndkRelease)
+        outputs.file(dest.map { it.file("${abi}/liblazyroam.so") })
+        // cargo-ndk's panic report can include its environment.
+        setEnvironment(System.getenv().findAll { key, value -> !(key =~ /(?i)(key|token|secret|password|credentials|^GIT_CONFIG_)/) })
+        if (gradle.startParameter.offline) environment 'CARGO_NET_OFFLINE', 'true'
+        environment 'ANDROID_NDK_HOME', new File(System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT'), "ndk/${ndkRelease}")
+        // Rust embeds source locations in panic messages. Remap local paths in distributable
+        // builds. The encoded form keeps Windows directories containing spaces in one argument.
+        def flags = ['-C', 'link-arg=-Wl,-z,max-page-size=16384']
+        if (variant == 'release') {
+            def home = System.getProperty('user.home')
+            def cargoHome = System.getenv('CARGO_HOME') ?: new File(home, '.cargo').absolutePath
+            flags.add("--remap-path-prefix=${home}=/home/builder".toString())
+            flags.add("--remap-path-prefix=${cargoHome}=/cargo".toString())
+            flags.add("--remap-path-prefix=${rootDir.absolutePath}=/src/lazyroam".toString())
+        }
+        inputs.property('rustFlags', flags)
+        environment 'CARGO_ENCODED_RUSTFLAGS', flags.join((char) 31 as String)
+        commandLine(['cargo','ndk','-t',abi,'--platform','29','-o',dest.get().asFile.absolutePath,'build','--locked'] + (variant == 'release' ? ['--release'] : []))
+    }
+    tasks.matching { it.name == "merge${variant.capitalize()}JniLibFolders" || it.name == "pre${variant.capitalize()}Build" }.configureEach {
+        dependsOn compileRust
+    }
+    // A stable pickup path for the CLI, independent of the host's intermediate directory.
+    tasks.register("stage${variant.capitalize()}Apk", Copy) {
+        dependsOn "assemble${variant.capitalize()}"
+        from(layout.buildDirectory.file("outputs/apk/${variant}/app-${variant}.apk"))
+        into(rootProject.layout.buildDirectory.dir("apk/${abi}/${variant}"))
+    }
+}

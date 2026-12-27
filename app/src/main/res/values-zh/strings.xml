@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">乐躺</string>
+    <string name="disk_summary">已用 %1$s　·　可用 %2$s</string>
+</resources>

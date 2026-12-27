@@ -1,0 +1,2 @@
+-keep class app.letang.location.Native { *; }
+-keepattributes SourceFile,LineNumberTable
